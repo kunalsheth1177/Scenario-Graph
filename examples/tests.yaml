@@ -1,0 +1,150 @@
+tests:
+  - id: TC_001
+    title: Unprotected left turn in light traffic
+    scenarios: [unprotected_left]
+    env:
+      time_of_day: day
+      weather: clear
+      speed: 25
+      road_type: urban
+      actors: [cars]
+
+  - id: TC_002
+    title: Protected left turn with clear visibility
+    scenarios: [protected_left]
+    env:
+      time_of_day: day
+      weather: clear
+      speed: 30
+      road_type: urban
+      actors: [cars]
+
+  - id: TC_003
+    title: Right turn with pedestrian crossing
+    scenarios: [unprotected_right]
+    env:
+      time_of_day: day
+      weather: clear
+      speed: 20
+      road_type: urban
+      actors: [cars, pedestrians]
+
+  - id: TC_004
+    title: Pedestrian occluded by parked van
+    scenarios: [occluded_pedestrian]
+    env:
+      time_of_day: night
+      weather: light_rain
+      speed: 20
+      road_type: urban
+      actors: [cars, pedestrians]
+
+  - id: TC_005
+    title: Unprotected left with occluded pedestrian
+    scenarios: [unprotected_left_with_occluded_pedestrian]
+    env:
+      time_of_day: day
+      weather: clear
+      speed: 25
+      road_type: urban
+      actors: [cars, pedestrians]
+
+  - id: TC_006
+    title: Jaywalking pedestrian at intersection
+    scenarios: [jaywalking_pedestrian]
+    env:
+      time_of_day: night
+      weather: clear
+      speed: 30
+      road_type: urban
+      actors: [cars, pedestrians]
+
+  - id: TC_007
+    title: Heavy rain conditions
+    scenarios: [heavy_rain]
+    env:
+      time_of_day: day
+      weather: heavy_rain
+      speed: 20
+      road_type: urban
+      actors: [cars]
+
+  - id: TC_008
+    title: Night driving with low visibility
+    scenarios: [night_driving, low_visibility]
+    env:
+      time_of_day: night
+      weather: clear
+      speed: 25
+      road_type: urban
+      actors: [cars]
+
+  - id: TC_009
+    title: Fog conditions with reduced visibility
+    scenarios: [fog_conditions]
+    env:
+      time_of_day: day
+      weather: clear
+      speed: 15
+      road_type: urban
+      actors: [cars]
+
+  - id: TC_010
+    title: Emergency vehicle approach
+    scenarios: [emergency_vehicle]
+    env:
+      time_of_day: day
+      weather: clear
+      speed: 30
+      road_type: urban
+      actors: [cars]
+
+  - id: TC_011
+    title: Construction zone navigation
+    scenarios: [construction_zone]
+    env:
+      time_of_day: day
+      weather: clear
+      speed: 20
+      road_type: urban
+      actors: [cars]
+
+  - id: TC_012
+    title: Light rain with pedestrian interaction
+    scenarios: [light_rain, pedestrians]
+    env:
+      time_of_day: day
+      weather: light_rain
+      speed: 25
+      road_type: urban
+      actors: [cars, pedestrians]
+
+  - id: TC_013
+    title: Multiple scenario intersection
+    scenarios: [intersections, left_turns, pedestrians]
+    env:
+      time_of_day: day
+      weather: clear
+      speed: 30
+      road_type: urban
+      actors: [cars, pedestrians, cyclists]
+
+  - id: TC_014
+    title: Complex weather scenario
+    scenarios: [weather_conditions, rain_conditions, heavy_rain]
+    env:
+      time_of_day: night
+      weather: heavy_rain
+      speed: 20
+      road_type: urban
+      actors: [cars, pedestrians]
+
+  - id: TC_015
+    title: Highway merging scenario
+    scenarios: [highway_merging]
+    env:
+      time_of_day: day
+      weather: clear
+      speed: 60
+      road_type: highway
+      actors: [cars]

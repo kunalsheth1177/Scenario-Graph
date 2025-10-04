@@ -1,0 +1,135 @@
+nodes:
+  - id: intersections
+    children: [left_turns, right_turns]
+    tags: [urban]
+    risk: low
+    likelihood: common
+
+  - id: left_turns
+    children: [unprotected_left, protected_left]
+    tags: [urban, intersection]
+    risk: medium
+    likelihood: common
+
+  - id: right_turns
+    children: [unprotected_right, protected_right]
+    tags: [urban, intersection]
+    risk: low
+    likelihood: common
+
+  - id: unprotected_left
+    children: [unprotected_left_with_occluded_pedestrian]
+    tags: [urban, intersection, vehicle_interaction]
+    risk: high
+    likelihood: occasional
+
+  - id: protected_left
+    tags: [urban, intersection, vehicle_interaction]
+    risk: low
+    likelihood: common
+
+  - id: unprotected_right
+    tags: [urban, intersection, vehicle_interaction]
+    risk: medium
+    likelihood: common
+
+  - id: protected_right
+    tags: [urban, intersection, vehicle_interaction]
+    risk: low
+    likelihood: common
+
+  - id: pedestrians
+    children: [occluded_pedestrian, jaywalking_pedestrian]
+    tags: [urban, vulnerable_user]
+    risk: high
+    likelihood: occasional
+
+  - id: occluded_pedestrian
+    children: [unprotected_left_with_occluded_pedestrian]
+    tags: [urban, pedestrian, occlusion]
+    risk: high
+    likelihood: rare
+
+  - id: jaywalking_pedestrian
+    tags: [urban, pedestrian, jaywalking]
+    risk: high
+    likelihood: occasional
+
+  - id: unprotected_left_with_occluded_pedestrian
+    tags: [urban, intersection, pedestrian, occlusion, vehicle_interaction]
+    risk: high
+    likelihood: rare
+
+  - id: highway_merging
+    tags: [highway, vehicle_interaction]
+    risk: medium
+    likelihood: common
+
+  - id: highway_lane_change
+    tags: [highway, vehicle_interaction]
+    risk: medium
+    likelihood: common
+
+  - id: construction_zone
+    tags: [urban, highway, construction]
+    risk: medium
+    likelihood: occasional
+
+  - id: emergency_vehicle
+    tags: [urban, highway, emergency]
+    risk: high
+    likelihood: rare
+
+  - id: weather_conditions
+    children: [rain_conditions, snow_conditions]
+    tags: [weather]
+    risk: low
+    likelihood: common
+
+  - id: rain_conditions
+    children: [light_rain, heavy_rain]
+    tags: [weather, rain]
+    risk: medium
+    likelihood: occasional
+
+  - id: snow_conditions
+    children: [light_snow, heavy_snow]
+    tags: [weather, snow]
+    risk: high
+    likelihood: rare
+
+  - id: light_rain
+    tags: [weather, rain, light]
+    risk: low
+    likelihood: common
+
+  - id: heavy_rain
+    tags: [weather, rain, heavy]
+    risk: high
+    likelihood: occasional
+
+  - id: light_snow
+    tags: [weather, snow, light]
+    risk: medium
+    likelihood: rare
+
+  - id: heavy_snow
+    tags: [weather, snow, heavy]
+    risk: high
+    likelihood: rare
+
+  - id: night_driving
+    tags: [night, lighting]
+    risk: medium
+    likelihood: common
+
+  - id: low_visibility
+    children: [fog_conditions, night_driving]
+    tags: [visibility]
+    risk: high
+    likelihood: occasional
+
+  - id: fog_conditions
+    tags: [weather, fog, visibility]
+    risk: high
+    likelihood: rare

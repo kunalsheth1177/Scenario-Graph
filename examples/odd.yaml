@@ -1,0 +1,6 @@
+domain:
+  road_type: [urban]
+  speed_limit_max: 35
+  time_of_day: [day, night]
+  weather: [clear, light_rain, heavy_rain]
+  actors: [cars, pedestrians, cyclists]
